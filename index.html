@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Little Garden 🌷</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#faf7ef;
+  --paper:#fffdf7;
+  --green:#71836d;
+  --dark:#455746;
+  --pink:#d99da5;
+  --muted:#928f7e;
+  --line:#e9e3d5;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'DM Sans',sans-serif;
+}
+header {
+  padding:25px 20px 18px;
+  text-align:center;
+  background:#f1eee2;
+  border-bottom:1px solid var(--line);
+}
+.eyebrow {
+  font-size:10px;
+  letter-spacing:4px;
+  color:var(--green);
+  text-transform:uppercase;
+}
+h1,h2,h3 {
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+}
+h1 {
+  font-size:35px;
+  margin:10px 0 5px;
+  color:#536951;
+}
+header p {
+  color:var(--muted);
+  font-size:12px;
+  font-style:italic;
+}
+nav {
+  display:flex;
+  justify-content:center;
+  gap:7px;
+  flex-wrap:wrap;
+  padding:14px 8px;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+nav button {
+  border:0;
+  background:transparent;
+  color:#777d6c;
+  padding:9px 13px;
+  border-radius:20px;
+  font-size:12px;
+  cursor:pointer;
+}
+nav button.active,nav button:hover {
+  background:#e8ecdf;
+  color:var(--dark);
+}
+main {
+  max-width:850px;
+  margin:auto;
+  padding:25px 17px 50px;
+}
+.page {display:none}
+.page.active {display:block}
+.hero {
+  background:#e8ecdf;
+  border-radius:18px;
+  padding:30px 22px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero .flower {
+  font-size:45px;
+  margin-bottom:8px;
+}
+.hero h2 {
+  font-size:27px;
+  margin:5px 0;
+}
+.hero p {
+  color:#737e6c;
+  font-size:13px;
+  line-height:1.8;
+}
+.section-title {
+  font-size:24px;
+  margin:28px 0 15px;
+}
+.card {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:18px;
+  margin-bottom:13px;
+}
+.card h3 {
+  font-size:19px;
+  margin:5px 0 8px;
+}
+.card p {
+  font-size:12px;
+  line-height:1.7;
+  color:var(--muted);
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.flower-card {
+  text-align:center;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:18px 10px;
+}
+.flower-card .emoji {font-size:35px}
+.flower-card h3 {font-size:17px;margin:9px 0 3px}
+.flower-card p {font-size:11px;color:var(--muted)}
+button.action {
+  border:0;
+  background:var(--green);
+  color:white;
+  padding:10px 16px;
+  border-radius:20px;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:12px;
+  margin-top:8px;
+}
+button.action:hover {background:var(--dark)}
+input,textarea,select {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fffefb;
+  color:var(--dark);
+  font:13px 'DM Sans',sans-serif;
+  margin:7px 0 12px;
+}
+textarea {min-height:100px;resize:vertical}
+label {
+  font-size:12px;
+  color:var(--green);
+}
+.empty {
+  text-align:center;
+  padding:25px 10px;
+  color:var(--muted);
+  font-size:13px;
+}
+.note {
+  background:#f4f0e6;
+  border-left:3px solid var(--pink);
+  padding:14px;
+  border-radius:5px 12px 12px 5px;
+  margin-bottom:12px;
+}
+.note small {color:var(--muted)}
+.note p {white-space:pre-wrap}
+footer {
+  text-align:center;
+  padding:25px;
+  color:#999681;
+  font-size:11px;
+}
+@media(max-width:450px) {
+  h1 {font-size:30px}
+  main {padding:20px 13px 40px}
+  nav {gap:2px}
+  nav button {padding:9px 10px;font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">✿ a little corner of nature ✿</div>
+  <h1>My Little Garden</h1>
+  <p>“Let yourself bloom at your own pace.”</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('garden',this)">My Garden</button>
+  <button onclick="showPage('flowers',this)">Flowers</button>
+  <button onclick="showPage('journal',this)">Journal</button>
+  <button onclick="showPage('collection',this)">Collection</button>
+</nav>
+
+<main>
+
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="flower">🌷🌿🦋</div>
+    <h2>Welcome to my garden</h2>
+    <p>A peaceful little place where flowers grow,<br>thoughts bloom, and little moments matter.</p>
+  </div>
+
+  <h2 class="section-title">A little garden note ✿</h2>
+  <div class="card">
+    <h3>Dear little soul,</h3>
+    <p>Remember, flowers don't bloom all at once. Take your time, enjoy the little things, and grow at your own pace. You are doing just fine. ♡</p>
+  </div>
+
+  <h2 class="section-title">Your garden today</h2>
+  <div class="grid">
+    <div class="card">
+      <div style="font-size:25px">🌱</div>
+      <h3 id="homeCount">0</h3>
+      <p>Flowers planted</p>
+    </div>
+    <div class="card">
+      <div style="font-size:25px">📖</div>
+      <h3 id="noteCount">0</h3>
+      <p>Garden memories</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="garden">
+  <div class="hero">
+    <div class="flower">🌼</div>
+    <h2>My little garden</h2>
+    <p>Plant a flower and watch your garden grow.</p>
+  </div>
+  <h2 class="section-title">Your flowers</h2>
+  <div id="gardenList" class="grid"></div>
+</section>
+
+<section class="page" id="flowers">
+  <div class="hero">
+    <div class="flower">🌸</div>
+    <h2>Flower library</h2>
+    <p>Choose your favorite flowers to plant.</p>
+  </div>
+  <h2 class="section-title">Choose a flower ♡</h2>
+  <div class="grid" id="flowerList"></div>
+</section>
+
+<section class="page" id="journal">
+  <div class="hero">
+    <div class="flower">📔</div>
+    <h2>Garden journal</h2>
+    <p>A tiny space to keep your thoughts and memories.</p>
+  </div>
+  <h2 class="section-title">Write a little note</h2>
+  <div class="card">
+    <label>Today's date</label>
+    <input type="date" id="noteDate">
+    <label>How are you feeling?</label>
+    <select id="mood">
+      <option>🌷 Happy</option>
+      <option>🌿 Calm</option>
+      <option>☁️ A little tired</option>
+      <option>🌧️ Not my best day</option>
+      <option>🦋 Hopeful</option>
+    </select>
+    <label>Your little story</label>
+    <textarea id="noteText" placeholder="Write anything you want..."></textarea>
+    <button class="action" onclick="saveNote()">Save my memory ♡</button>
+  </div>
+  <h2 class="section-title">Little memories</h2>
+  <div id="notesList"></div>
+</section>
+
+<section class="page" id="collection">
+  <div class="hero">
+    <div class="flower">🧺</div>
+    <h2>My collection</h2>
+    <p>All the little flowers you've collected.</p>
+  </div>
+  <h2 class="section-title">Your flower collection</h2>
+  <div id="collectionList" class="grid"></div>
+</section>
+
+</main>
+
+<footer>
+  Made with love & little flowers 🌷<br>
+  My Little Garden · 2026
+</footer>
+
+<script>
+const flowers = [
+  {name:"Tulip",emoji:"🌷",meaning:"A symbol of gentle love."},
+  {name:"Sunflower",emoji:"🌻",meaning:"A little sunshine every day."},
+  {name:"Daisy",emoji:"🌼",meaning:"Simple happiness and innocence."},
+  {name:"Cherry Blossom",emoji:"🌸",meaning:"Beauty in every little moment."},
+  {name:"Rose",emoji:"🌹",meaning:"Love and appreciation."},
+  {name:"Lavender",emoji:"🪻",meaning:"Peace and calmness."},
+  {name:"Hibiscus",emoji:"🌺",meaning:"A beautiful little bloom."},
+  {name:"Lotus",emoji:"🪷",meaning:"Growing through every season."}
+];
+
+let planted = JSON.parse(localStorage.getItem("gardenFlowers") || "[]");
+let notes = JSON.parse(localStorage.getItem("gardenNotes") || "[]");
+
+function showPage(id,btn) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  renderAll();
+}
+
+function plant(index) {
+  planted.push({...flowers[index], id:Date.now()+Math.random()});
+  localStorage.setItem("gardenFlowers",JSON.stringify(planted));
+  renderAll();
+  alert("A new flower has bloomed in your garden! 🌷");
+}
+
+function renderFlowers() {
+  document.getElementById("flowerList").innerHTML = flowers.map((f,i)=>`
+    <div class="flower-card">
+      <div class="emoji">${f.emoji}</div>
+      <h3>${f.name}</h3>
+      <p>${f.meaning}</p>
+      <button class="action" onclick="plant(${i})">Plant flower</button>
+    </div>
+  `).join("");
+}
+
+function renderGarden() {
+  const el=document.getElementById("gardenList");
+  if(!planted.length) {
+    el.innerHTML='<div class="empty" style="grid-column:1/-1">Your garden is waiting for its first flower 🌱</div>';
+    return;
+  }
+  el.innerHTML=planted.map(f=>`
+    <div class="flower-card">
+      <div class="emoji">${f.emoji}</div>
+      <h3>${f.name}</h3>
+      <p>A little flower in your garden ♡</p>
+    </div>
+  `).join("");
+}
+
+function renderCollection() {
+  const el=document.getElementById("collectionList");
+  if(!planted.length) {
+    el.innerHTML='<div class="empty" style="grid-column:1/-1">Your collection is still empty 🧺</div>';
+    return;
+  }
+  const counts={};
+  planted.forEach(f=>counts[f.name]=(counts[f.name]||0)+1);
+  el.innerHTML=Object.entries(counts).map(([name,count])=>{
+    const f=flowers.find(x=>x.name===name);
+    return `<div class="flower-card">
+      <div class="emoji">${f.emoji}</div>
+      <h3>${name}</h3>
+      <p>Collected: ${count}</p>
+    </div>`;
+  }).join("");
+}
+
+function saveNote() {
+  const date=document.getElementById("noteDate").value;
+  const mood=document.getElementById("mood").value;
+  const text=document.getElementById("noteText").value.trim();
+  if(!date || !text) {
+    alert("Please add a date and your little story ♡");
+    return;
+  }
+  notes.unshift({date,mood,text});
+  localStorage.setItem("gardenNotes",JSON.stringify(notes));
+  document.getElementById("noteText").value="";
+  renderAll();
+  alert("Your memory has been saved! 🌷");
+}
+
+function renderNotes() {
+  const el=document.getElementById("notesList");
+  if(!notes.length) {
+    el.innerHTML='<div class="empty">No memories yet. Write your first little note ♡</div>';
+    return;
+  }
+  el.innerHTML=notes.map(n=>`
+    <div class="note">
+      <small>${n.date} · ${n.mood}</small>
+      <p>${escapeHTML(n.text)}</p>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(str) {
+  return str.replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function renderAll() {
+  renderFlowers();
+  renderGarden();
+  renderCollection();
+  renderNotes();
+  document.getElementById("homeCount").textContent=planted.length;
+  document.getElementById("noteCount").textContent=notes.length;
+}
+
+document.getElementById("noteDate").value =
+  new Date().toISOString().slice(0,10);
+
+renderAll();
+</script>
+
+</body>
+  </html>
+  
